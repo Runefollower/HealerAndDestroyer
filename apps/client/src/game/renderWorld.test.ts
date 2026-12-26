@@ -12,12 +12,12 @@ describe("transientDisplayDestroyOptions", () => {
 
     parent.destroy(transientDisplayDestroyOptions);
 
-    // Pixi v8 keeps the owned context alive for option-object destroys unless `context: true` is set,
-    // which leaked several MB of geometry per second in the render loop.
+    // Older Pixi v8 releases kept the owned context alive for option-object destroys unless `context: true`
+    // was set, which leaked several MB of geometry per second in the render loop.
     expect(context.destroyed).toBe(true);
   });
 
-  it("documents why the context flag is needed", () => {
+  it("also frees owned contexts when the context flag is omitted", () => {
     const parent = new Container();
     const graphics = new Graphics();
     graphics.circle(0, 0, 4).fill(0xffffff);
@@ -26,6 +26,8 @@ describe("transientDisplayDestroyOptions", () => {
 
     parent.destroy({ children: true, texture: false, textureSource: false });
 
-    expect(context.destroyed).toBe(false);
+    // Pixi 8.17 left this context alive; 8.24 frees it. If this fails, the leak is back in Pixi and any
+    // destroy call that omits `context: true` needs checking.
+    expect(context.destroyed).toBe(true);
   });
 });

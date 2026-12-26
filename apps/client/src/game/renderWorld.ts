@@ -31,9 +31,9 @@ const exhaustParticles: ExhaustParticle[] = [];
 const lastExhaustSpawnByPlayer = new Map<string, number>();
 const renderLayerStates = new WeakMap<PixiContainer, RenderLayerState>();
 // Destroy options for per-frame display objects. Shared textures are kept, but each Graphics' owned
-// GraphicsContext must be freed explicitly: Pixi v8 only destroys it for an options object when
-// `context: true` is set, otherwise its geometry lingers until Pixi's idle GC (~60-90s) and the heap
-// grows by several MB per second while playing.
+// GraphicsContext must be freed: older Pixi v8 releases (seen in 8.17) only destroyed it for an options
+// object when `context: true` was set, otherwise its geometry lingered until Pixi's idle GC (~60-90s) and
+// the heap grew by several MB per second. Pixi 8.24 frees it by default; the flag keeps that explicit.
 export const transientDisplayDestroyOptions: DestroyOptions = { children: true, texture: false, textureSource: false, context: true };
 
 export interface WorldViewport {

@@ -11,11 +11,10 @@
     "resolveJsonModule": true,
     "declaration": true,
     "sourceMap": true,
-    "baseUrl": ".",
     "paths": {
-      "@healer/shared": ["packages/shared/src/index.ts"],
-      "@healer/content": ["packages/content/src/index.ts"],
-      "@healer/persistence": ["packages/persistence/src/index.ts"]
+      "@healer/shared": ["./packages/shared/src/index.ts"],
+      "@healer/content": ["./packages/content/src/index.ts"],
+      "@healer/persistence": ["./packages/persistence/src/index.ts"]
     }
   }
 }

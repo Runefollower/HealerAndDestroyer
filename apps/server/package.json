@@ -11,7 +11,7 @@
     "@healer/content": "0.1.0",
     "@healer/persistence": "0.1.0",
     "@healer/shared": "0.1.0",
-    "ws": "^8.18.3"
+    "ws": "^8.23.4"
   }
 }
 

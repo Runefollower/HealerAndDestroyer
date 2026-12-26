@@ -1,6 +1,7 @@
 {
     "name":  "healer-and-destroyer",
     "private":  true,
+    "type":  "module",
     "version":  "0.1.0",
     "packageManager":  "pnpm@10.0.0",
     "workspaces":  [
@@ -23,20 +24,20 @@
                     "test":  "vitest run"
                 },
     "devDependencies":  {
-                            "@fal-ai/client":  "^1.10.1",
-                            "@types/node":  "^24.0.0",
-                            "@types/pg":  "^8.20.0",
-                            "@types/ws":  "^8.18.1",
+                            "@fal-ai/client":  "^1.11.0",
+                            "@types/node":  "^26.6.12",
+                            "@types/pg":  "^8.23.1",
+                            "@types/ws":  "^8.18.2",
                             "pngjs":  "^7.0.0",
-                            "tsx":  "^4.19.3",
-                            "typescript":  "^5.8.3",
-                            "vite":  "^6.3.5",
-                            "vitest":  "^3.2.4"
+                            "tsx":  "^4.23.16",
+                            "typescript":  "^7.1.2",
+                            "vite":  "^8.4.6",
+                            "vitest":  "^5.1.2"
                         },
     "dependencies":  {
-                         "pg":  "^8.16.0",
-                         "pixi.js":  "^8.10.1",
-                         "ws":  "^8.18.3",
-                         "zod":  "^3.24.4"
+                         "pg":  "^8.23.1",
+                         "pixi.js":  "^8.24.0",
+                         "ws":  "^8.23.4",
+                         "zod":  "^4.6.7"
                      }
 }
