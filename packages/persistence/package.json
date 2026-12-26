@@ -6,7 +6,7 @@
   "types": "dist/index.d.ts",
   "dependencies": {
     "@healer/shared": "0.1.0",
-    "pg": "^8.16.0"
+    "pg": "^8.23.1"
   }
 }
 
